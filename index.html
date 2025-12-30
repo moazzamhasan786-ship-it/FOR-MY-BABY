@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayesha ❤️</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height:100vh;
+    overflow:hidden;
+    background:url("https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?auto=format&fit=crop&w=1350&q=80") no-repeat center/cover;
+}
+
+/* BG Blur + Zoom */
+body::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80") no-repeat center/cover;
+    filter:blur(6px);
+    transform: scale(1);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+@keyframes slowZoom {
+    to { transform: scale(1.15); }
+}
+
+/* Overlay for readability */
+.overlay {
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    z-index:1;
+}
+
+/* Falling hearts */
+.heart {
+    position:absolute;
+    color:#ff6b9c;
+    animation: fall 7s linear infinite;
+    pointer-events:none;
+    font-size:18px;
+}
+@keyframes fall {
+    0% { transform:translateY(-20px); opacity:1;}
+    100% { transform:translateY(110vh); opacity:0;}
+}
+
+/* Main container */
+.container {
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:20px;
+    max-width:380px;
+    margin:auto;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,105,180,0.5);
+}
+
+.name {
+    font-size:48px;
+    color:#ff8ad1;
+    text-shadow:0 0 15px #ff8ad1, 0 0 25px #ff6b9c;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    to { text-shadow:0 0 25px #ff8ad1, 0 0 40px #ff6b9c; }
+}
+
+.message {
+    margin-top:15px;
+    font-size:19px;
+    line-height:1.6;
+    color:#ffe6f2;
+    min-height:160px;
+}
+
+/* Buttons */
+.btn {
+    margin-top:22px;
+    padding:12px 28px;
+    font-size:20px;
+    border:none;
+    border-radius:14px;
+    background:#ff69b4;
+    color:white;
+    cursor:pointer;
+    transition:transform 0.3s;
+}
+.btn:hover {
+    transform:scale(1.1);
+}
+
+/* Gift section */
+.gift-section {
+    display:none;
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.gift {
+    width:160px;
+    cursor:pointer;
+    animation: shake 2s infinite;
+}
+@keyframes shake {
+    0%{transform:rotate(0);}
+    25%{transform:rotate(6deg);}
+    50%{transform:rotate(0);}
+    75%{transform:rotate(-6deg);}
+    100%{transform:rotate(0);}
+}
+
+.note {
+    display:none;
+    margin-top:20px;
+    padding:25px;
+    background:rgba(0,0,0,0.75);
+    border-radius:18px;
+    font-size:19px;
+    color:#ffe6f2;
+    animation: fadeIn 1s ease forwards;
+}
+.note img {
+    width:100%;
+    border-radius:15px;
+    margin-bottom:18px;
+    box-shadow:0 0 18px rgba(255,105,180,0.6);
+}
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(0.8);}
+    to {opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div id="hearts"></div>
+
+<!-- Main -->
+<div class="container" id="main">
+    <div class="name">AYESHA ❤️</div>
+    <div class="message" id="text"></div>
+    <button class="btn" onclick="openGift()">Open Your Gift 🎁</button>
+</div>
+
+<!-- Gift -->
+<div class="gift-section" id="gift">
+    <img src="https://i.ibb.co/3S6bL1g/gift-box.png" class="gift" onclick="showNote()">
+    <div class="note" id="note">
+        <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=800&q=80" alt="Ayesha">
+        
+        💌 **Ayesha ❤️** —  
+        You make my heart smile in ways words never can…  
+        Every moment with you feels like the most beautiful dream 🤍  
+        <br><br>
+        🌟 as this New Year begins, my heart makes just one wish —  
+        **To hold you close, laugh with you, grow with you,  
+        and love you forever ♾️❤️**
+    </div>
+</div>
+
+<!-- Audio (Romantic Instrumental) -->
+<audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" loop></audio>
+
+<script>
+/* Hearts rain */
+const hearts = document.getElementById("hearts");
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},250);
+
+/* Typewriter text */
+const text = "Your smile lights up my world, your laugh sings in my heart, and your love feels like home. Happy New Year, my love. With you, every moment feels endless 🤍✨";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,38);
+    }
+}
+type();
+
+/* Open gift */
+function openGift(){
+    document.getElementById("main").style.display="none";
+    document.getElementById("gift").style.display="block";
+    document.getElementById("song").play();
+}
+
+/* Show note */
+function showNote(){
+    document.getElementById("note").style.display="block";
+}
+</script>
+
+</body>
+</html>
